@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statement Intelligence – single account</title>
+<link rel="stylesheet" href="style.css">
+<script>
+  /* apply the saved theme before the page draws (no dark/light flash) */
+  (function () {
+    var t = "dark";
+    try { t = localStorage.getItem("si-theme") || "dark"; } catch (e) {}
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  })();
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">◆</span> Statement Intelligence <span class="sub">single-account financial intelligence</span></div>
+  <form id="upload" class="upload" autocomplete="off">
+    <label class="file"><input type="file" id="file" accept=".xlsx,.xls,.xlsm,.csv,.tsv,.txt,.pdf"><span id="fileLabel">Choose statement (Excel / CSV / PDF)</span></label>
+    <input type="password" id="password" placeholder="PDF password (if any)">
+    <label class="small" title="Credits at or above this amount are checked for rapid in-out">Rapid-exit min ₹ <input type="number" id="rapidMin" value="10000" min="0" step="1000"></label>
+    <button type="submit" class="primary">Analyse</button>
+    <select id="samples"><option value="">Try a sample…</option></select>
+  </form>
+  <div class="exports" id="exports" hidden>
+    <a id="xlsxBtn" class="btn">Excel workbook</a>
+    <a id="htmlBtn" class="btn">HTML report</a>
+  </div>
+  <button type="button" id="themeBtn" class="theme-toggle" title="Switch between dark and light mode" aria-label="Switch between dark and light mode"><span class="ico">☀</span> <span class="lbl">Light mode</span></button>
+</header>
+
+<div id="status" class="status" hidden></div>
+
+<main id="empty" class="empty">
+  <h1>Upload one bank statement</h1>
+  <p>Excel, CSV or PDF from any Indian bank. The page finds the transaction table, reads the account details,
+     and builds the full intelligence profile: activity, channels, fund flow, pass-through, Benford, structuring,
+     narration and UPI intelligence, counterparties, financial profile and explained red flags.</p>
+  <p class="muted">Everything is processed on this computer. Nothing is uploaded to the internet.</p>
+</main>
+
+<main id="dash" hidden>
+  <section class="account card" id="accountCard"></section>
+  <nav class="tabs" id="tabs"></nav>
+  <div id="panels"></div>
+</main>
+
+<div id="tip" class="tip" hidden></div>
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
